@@ -1,0 +1,10 @@
+
+{
+  "domain" : "dev-f5ajyq3i.us.auth0.com",
+    "clientId": "ZG6IuYXIpdy6B7x9qhXUvNj2FHsIveLe",
+    "clientSecret": "your-auth0-client-secret",
+    "audience": "https://cloudtools.work",
+     "cacheLocation": "localstorage",
+    "redirectUri": "window.location.origin"
+   
+}

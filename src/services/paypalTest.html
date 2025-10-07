@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PayPal Test</title>
+    <script
+      src="https://www.paypal.com/sdk/js?client-id=AdBYIdazjZYEg8UcW8B_XbuI8cvtdz78gnb6rEVxib1dbt9H9ynLD3zK1zmvLzkV0g4W3f2d3yV5Dlmc"
+      data-sdk-integration-source="button-factory"
+    ></script>
+  </head>
+  <body>
+    <div id="paypalContainer">
+      <div id="paypal-button-container"></div>
+      <div>
+        <div>HI</div>
+      </div>
+    </div>
+
+    <script>
+      paypal
+        .Buttons({
+          createOrder(data, actions) {
+            // This function is called when the PayPal button is clicked.
+            // It sets up the details of the transaction.
+            console.log('Creating order...');
+            return actions.order.create({
+              purchase_units: [
+                {
+                  amount: {
+                    value: '10.00', // Replace with the actual amount
+                    currency_code: 'USD', // Replace with the appropriate currency code (e.g., 'EUR', 'GBP')
+                  },
+                  description: 'Your Product or Service Name', // Optional: A description of the item
+                  custom_id: '9KM71254B87466444', // Using your provided ID for custom tracking
+                  // invoice_id: 'INV-2023-YOURID-001' // Optional: Use if you have a unique invoice ID
+                },
+              ],
+              application_context: {
+                shipping_preference: 'NO_SHIPPING', // Set this to "NO_SHIPPING" to avoid shipping address collection
+                // user_action: 'PAY_NOW' // Optional: Changes the button text on the PayPal review page to "Pay Now"
+              },
+            });
+          },
+          onApprove(data, actions) {
+            // This function is called after the buyer approves the payment on PayPal.
+            // 'data' contains the orderID and payerID.
+            console.log('Order approved. Order ID:', data.orderID);
+            // Capture the funds from the transaction
+            return actions.order.capture().then(function (details) {
+              // 'details' contains the transaction details, including payer information
+              console.log('Transaction completed by:', details.payer.name.given_name, details);
+              alert('Transaction completed by ' + details.payer.name.given_name + '!');
+              // IMPORTANT: Verify the transaction on your server using 'details.id' (PayPal transaction ID)
+              // and 'details.purchase_units[0].custom_id' (your custom_id)
+            }).catch(function (error) {
+              console.error('Error capturing payment:', error);
+              alert('An error occurred while processing your payment. Please try again.');
+            });
+          },
+          onError(err) {
+            // This function is called when an error occurs with the PayPal button.
+            console.error('PayPal Button Error:', err);
+            alert('An error occurred with the PayPal button. Please try again later.');
+            // You can add more sophisticated error handling here, e.g., logging to your server
+          }
+        })
+        .render('#paypal-button-container')
+    </script>
+  </body>
+</html>

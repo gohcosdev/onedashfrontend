@@ -1,0 +1,43 @@
+export const defaultFormData = {
+  account: {
+    firstName: '',
+    lastName: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
+    newsletter: true,
+  },
+  billing: {
+    firstName: '',
+    lastName: '',
+    company: '',
+    address1: '',
+    address2: '',
+    city: '',
+    country: '',
+    state: '',
+    zipCode: '',
+    phone: '',
+  },
+  shipping: {
+    sameAsBilling: true,
+    firstName: '',
+    lastName: '',
+    company: '',
+    address1: '',
+    address2: '',
+    city: '',
+    country: '',
+    state: '',
+    zipCode: '',
+    phone: '',
+  },
+  payment: {
+    method: 'creditcard',
+    savedPaymentId: null,
+    cardNumber: '',
+    cardName: '',
+    expiry: '',
+    cvv: '',
+  }
+};
